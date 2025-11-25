@@ -1,0 +1,517 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #a8e6cf 0%, #7dd3c0 50%, #5fb3b3 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-wrapper {
+    display: flex;
+    max-width: 1000px;
+    width: 100%;
+    min-height: 600px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    position: relative;
+}
+
+/* LADO IZQUIERDO - ILUSTRACIÓN */
+.left-side {
+    flex: 1;
+    background: linear-gradient(135deg, #a8dadc 0%, #6fa8b7 100%);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    order: 1;
+}
+
+.left-side.move-right {
+    order: 3;
+}
+
+.welcome-text {
+    font-size: 28px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    line-height: 1.4;
+    max-width: 300px;
+}
+
+.illustration {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* Imagen personalizada */
+.custom-image {
+    width: 220px;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+    z-index: 3;
+    position: relative;
+    animation: float-image 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15));
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+@keyframes float-image {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.circle-bg {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: pulse 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.1); opacity: 0.25; }
+}
+
+/* Dispositivo/Tablet - OCULTO (se usa imagen personalizada) */
+.phone-device {
+    display: none;
+    position: relative;
+    width: 180px;
+    height: 120px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    transform: perspective(800px) rotateY(-15deg) rotateX(5deg);
+    z-index: 2;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: perspective(800px) rotateY(-15deg) rotateX(5deg) translateY(0); }
+    50% { transform: perspective(800px) rotateY(-15deg) rotateX(5deg) translateY(-10px); }
+}
+
+.phone-screen {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px;
+}
+
+/* Barras de gráfico animadas */
+.chart-bar {
+    width: 12px;
+    background: #26c6da;
+    border-radius: 3px 3px 0 0;
+    animation: grow 2s ease-in-out infinite;
+}
+
+.bar1 {
+    height: 30px;
+    animation-delay: 0s;
+}
+
+.bar2 {
+    height: 45px;
+    animation-delay: 0.2s;
+}
+
+.bar3 {
+    height: 25px;
+    animation-delay: 0.4s;
+}
+
+.bar4 {
+    height: 35px;
+    animation-delay: 0.6s;
+}
+
+@keyframes grow {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(1.3); }
+}
+
+/* Icono WiFi */
+.wifi-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 20px;
+    height: 15px;
+}
+
+.wifi-icon::before,
+.wifi-icon::after {
+    content: '';
+    position: absolute;
+    border: 2px solid #26c6da;
+    border-radius: 50%;
+}
+
+.wifi-icon::before {
+    width: 20px;
+    height: 20px;
+    border-bottom: none;
+    border-left: none;
+    top: -5px;
+    right: 0;
+}
+
+.wifi-icon::after {
+    width: 12px;
+    height: 12px;
+    border-bottom: none;
+    border-left: none;
+    top: 0;
+    right: 4px;
+}
+
+.subtitle-text {
+    display: none;
+}
+
+/* LADO DERECHO - FORMULARIOS */
+.right-side {
+    flex: 1;
+    padding: 60px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    order: 2;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 350px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-container.hidden {
+    display: none;
+}
+
+.form-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #457b9d;
+    margin-bottom: 40px;
+    text-align: left;
+    letter-spacing: 2px;
+}
+
+/* Mensajes */
+.mensaje {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.mensaje.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mensaje.error {
+    background: #ffebee;
+    color: #c62828;
+    border-left: 4px solid #c62828;
+}
+
+.mensaje.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+}
+
+/* Input groups */
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: #457b9d;
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 45px 14px 15px;
+    border: none;
+    border-bottom: 2px solid #e0e0e0;
+    font-size: 14px;
+    color: #333;
+    background: transparent;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-wrapper input:focus {
+    border-bottom-color: #457b9d;
+}
+
+.input-wrapper input::placeholder {
+    color: #bdbdbd;
+    font-size: 13px;
+}
+
+.input-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: #457b9d;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+/* Botón para mostrar/ocultar contraseña */
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    color: #457b9d;
+    transition: color 0.3s ease;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-password:hover {
+    color: #1d3557;
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
+
+/* Botón de login */
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #457b9d 0%, #1d3557 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(69, 123, 157, 0.3);
+    text-transform: capitalize;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(69, 123, 157, 0.4);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+/* Links inferiores */
+.links-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 0 5px;
+}
+
+.link-forgot,
+.link-help {
+    color: #457b9d;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.link-forgot:hover,
+.link-help:hover {
+    color: #1d3557;
+    text-decoration: underline;
+}
+
+/* Redes sociales */
+.social-media {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.social-link {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-link svg {
+    width: 24px;
+    height: 24px;
+}
+
+.social-link.facebook {
+    background: #1877f2;
+    color: white;
+}
+
+.social-link.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: white;
+}
+
+.social-link:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Toggle form */
+.toggle-form {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.toggle-form p {
+    color: #757575;
+    font-size: 14px;
+}
+
+.toggle-form a {
+    color: #457b9d;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.toggle-form a:hover {
+    color: #1d3557;
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .login-wrapper {
+        flex-direction: column;
+        max-width: 450px;
+    }
+    
+    .left-side {
+        min-height: 250px;
+        padding: 40px 30px;
+        order: 1 !important;
+    }
+    
+    .left-side.move-right {
+        order: 1 !important;
+    }
+    
+    .welcome-text {
+        writing-mode: horizontal-tb;
+        position: static;
+        transform: none;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+    
+    .illustration {
+        transform: scale(0.8);
+    }
+    
+    .right-side {
+        padding: 40px 30px;
+        order: 2 !important;
+    }
+    
+    .form-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .right-side {
+        padding: 30px 20px;
+    }
+    
+    .left-side {
+        padding: 30px 20px;
+    }
+}

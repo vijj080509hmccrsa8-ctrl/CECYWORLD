@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Lado izquierdo - Ilustración (para login) -->
+        <div class="left-side" id="leftSide">
+            <div class="welcome-text">Welcome</div>
+            <div class="illustration">
+                <!-- Tu imagen personalizada -->
+                <img src="imagenes/CECYTEMGLISH.png" alt="Logo" class="custom-image">
+                
+                <div class="phone-device">
+                    <div class="phone-screen">
+                        <div class="chart-bar bar1"></div>
+                        <div class="chart-bar bar2"></div>
+                        <div class="chart-bar bar3"></div>
+                        <div class="chart-bar bar4"></div>
+                        <div class="wifi-icon"></div>
+                    </div>
+                </div>
+                <div class="circle-bg"></div>
+            </div>
+            <div class="subtitle-text">INTRODUCING BROKER OPERATING SYSTEM</div>
+        </div>
+
+        <!-- Lado derecho - Formularios -->
+        <div class="right-side" id="rightSide">
+            <!-- Formulario de LOGIN -->
+            <div class="form-container" id="loginContainer">
+                <h2 class="form-title">LOGIN</h2>
+                
+                <div id="mensaje-error" class="mensaje"></div>
+                
+                <form id="form-login">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <div class="input-wrapper">
+                            <input type="text" name="usuario" placeholder="Ingresa tu usuario" required>
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" name="contraseña" id="password-login" placeholder="Ingresa tu contraseña" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('password-login', this)">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Login</button>
+                </form>
+                
+                <div class="links-bottom">
+                    <a href="#" class="link-forgot">Forgot</a>
+                    <a href="#" class="link-help">Help</a>
+                </div>
+
+                <div class="social-media">
+                    <a href="https://facebook.com" target="_blank" class="social-link facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-link instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"></line>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="toggle-form">
+                    <p>¿No tienes cuenta? <a href="#" onclick="mostrarRegistro(); return false;">Regístrate aquí</a></p>
+                </div>
+            </div>
+
+            <!-- Formulario de REGISTRO -->
+            <div class="form-container hidden" id="registroContainer">
+                <h2 class="form-title">REGISTRO</h2>
+                
+                <div id="mensaje-registro" class="mensaje"></div>
+                
+                <form id="form-registro">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <div class="input-wrapper">
+                            <input type="text" name="usuario" placeholder="Ingresa tu usuario" required>
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" name="contraseña" id="password-registro" placeholder="Crea tu contraseña" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('password-registro', this)">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Registrarse</button>
+                </form>
+
+                <div class="social-media">
+                    <a href="https://facebook.com" target="_blank" class="social-link facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-link instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"></line>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="toggle-form">
+                    <p>¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin(); return false;">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
